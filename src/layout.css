@@ -1,0 +1,15 @@
+/* The parent owns sibling spacing; children retain their own internal padding. */
+.ui-app.ui-stack,.ui-app .ui-stack{display:flex;flex-direction:column;gap:var(--stack-gap,var(--section-gap));min-width:0}
+:is(.ui-app.ui-stack,.ui-app .ui-stack)>*{margin-block:0;min-width:0}
+:is(.ui-app.ui-stack,.ui-app .ui-stack)>.section:not(.panel){padding-block:0}
+.ui-app .config-form{min-width:0;gap:var(--form-gap,var(--space-4))}
+.ui-app .config-form:not(.panel){padding:0}
+.ui-app .config-form>:is(h1,h2,h3,h4,.actions){margin:0}
+.ui-app .config-form>*{min-width:0;max-width:100%}
+/* An empty live region stays in the DOM/accessibility tree, not in the grid.
+   Do not use hidden/aria-hidden: asynchronous feedback must still be announced. */
+.ui-app .status:empty:not([data-reserve-space]){position:absolute;width:1px;height:1px;min-height:0;padding:0;margin:-1px;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.ui-app .status[data-reserve-space]{min-height:1lh}
+/* Font choice stays with the consumer. Never simulate a missing bold face. */
+.ui-app{font-synthesis:none}
+.ui-app[data-font-weight="regular"],.ui-app[data-font-weight="regular"] *{font-weight:400}

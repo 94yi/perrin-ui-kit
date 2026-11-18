@@ -1,0 +1,29 @@
+/* Optional light form preset: neutral colors, 4px corners and form spacing. */
+[data-ui-theme="neutral"] {
+  color-scheme: light;
+  --bg: #f8f8f8;
+  --surface: #fff;
+  --surface-muted: #f4f4f4;
+  --text-1: #252525;
+  --text-2: #666;
+  --border: #e1e1e1;
+  --primary: #303030;
+  --primary-foreground: #fff;
+  --success: #444;
+  --spacing-foreground: var(--primary-foreground);
+  --radius-card: 4px;
+  --radius-control: 4px;
+  --card-padding: 24px;
+  --error-surface: #fff1f0;
+  --error-text: #8b2424;
+  --field-line: #b5b5b5;
+  --spacing-primary: var(--primary);
+  --spacing-text: var(--text-1);
+  --spacing-muted: var(--text-2);
+  --spacing-border: var(--border);
+  --spacing-surface: var(--surface);
+  --spacing-radius: var(--radius-card);
+}
+@media(max-width:768px) {
+  [data-ui-theme="neutral"] { --card-padding: 20px; }
+}

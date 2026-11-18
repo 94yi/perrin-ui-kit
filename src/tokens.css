@@ -1,13 +1,29 @@
 :root {
   --font-ui: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
-  --bg: #f5f1f2; --surface: #fffdfd; --surface-muted: #f0e9ed;
-  --text-1: #302b32; --text-2: #665a65; --border: #ded3da;
-  --primary: #765e72; --primary-foreground: #fff; --success: #337557;
+  color-scheme: light;
+  --bg: #f8f8f8; --surface: #fff; --surface-muted: #f4f4f4;
+  --text-1: #252525; --text-2: #666; --border: #e1e1e1;
+  --primary: #303030; --primary-foreground: #fff; --success: #444;
+  --spacing-primary: var(--primary); --spacing-foreground: var(--primary-foreground);
+  --spacing-text: var(--text-1); --spacing-muted: var(--text-2);
+  --spacing-border: var(--border); --spacing-surface: var(--surface);
   --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px; --space-6: 32px;
   --section-gap: 24px; --card-padding: 18px; --panel-padding: 20px;
   --radius-control: 8px; --radius-card: 14px;
 }
 :root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #202020; --surface: #2b2b2b; --surface-muted: #363636;
+  --text-1: #f4f4f4; --text-2: #c4c4c4; --border: #555;
+  --primary: #dedede; --primary-foreground: #252525; --success: #ccc;
+}
+/* Color is opt-in; appearance (light/dark) remains independent. */
+:root[data-ui-theme="plum"] {
+  --bg: #f5f1f2; --surface: #fffdfd; --surface-muted: #f0e9ed;
+  --text-1: #302b32; --text-2: #665a65; --border: #ded3da;
+  --primary: #765e72; --primary-foreground: #fff; --success: #337557;
+}
+:root[data-ui-theme="plum"][data-theme="dark"] {
   color-scheme: dark;
   --bg: #231f25; --surface: #302a32; --surface-muted: #3c333e;
   --text-1: #f5eff4; --text-2: #cbbeca; --border: #5b4c59;

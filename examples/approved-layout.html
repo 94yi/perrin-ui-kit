@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>间距与字体 · 设计预览</title><link rel="stylesheet" href="../src/styles.css"><link rel="stylesheet" href="./approved-layout.css"></head><body><main class="ui-app ui-stack approved-page" data-font-weight="regular" id="layout-example">
+<header><h1>间距与字体检查</h1><a href="../index.html">返回模板</a></header>
+<section class="section panel ui-stack" style="--stack-gap:8px" id="example-panel">
+<h2 id="form-title">拟人状态与背景</h2>
+<p class="status" id="feedback" role="status" aria-live="polite"></p>
+<form class="config-form" style="--form-gap:8px" id="layout-form">
+<label id="first-field">启用拟人状态线索<input value="按已保存的作息推算" aria-label="状态说明"></label>
+<label>补充说明<textarea rows="2">长内容自然换行，不通过缩小字号或隐藏提示压缩页面。</textarea></label>
+<div class="actions"><button type="button" id="show-feedback">显示错误</button><button type="button" id="clear-feedback">清除提示</button></div>
+</form></section>
+<section class="section panel"><h2>同一句话，三个字号</h2><ul class="type-samples"><li data-font-probe>拟人状态与背景 ABC abc 0123456789，。！？</li><li data-font-probe>拟人状态与背景 ABC abc 0123456789，。！？</li><li data-font-probe>拟人状态与背景 ABC abc 0123456789，。！？</li></ul></section>
+</main><script type="module" src="./approved-layout.js"></script></body></html>

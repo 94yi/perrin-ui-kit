@@ -31,7 +31,7 @@ npm run preview    # 在本机预览 dist/
 | --- | --- |
 | `index.html`、`src/demo.js` | 总览、对话、记忆、设置四页模板；导航、筛选、深浅色、本机设置保存与取消 |
 | `src/tokens.css` | 颜色、字体、圆角、间距等 CSS 变量 |
-| `src/styles.css` | 侧栏、顶栏、统计、卡片网格、表单、按钮、消息列表、响应式布局 |
+| `src/styles.css`、`src/layout.css` | 侧栏、顶栏、统计、卡片网格、表单、按钮、消息列表、响应式布局 |
 | `src/spacing-control.js` | ES 模块间距控制器，支持按页面根元素隔离 |
 | `browser/perrin-spacing.user.js` | 无需模块环境的独立脚本，含脚本管理器元信息 |
 | `examples/minimal.html` | 新页面最小接入示例，可直接复制 |
@@ -71,7 +71,9 @@ spacing.set({section: 24, card: 20, grid: 16, controls: 8, form: 16});
 
 可选组件类：`page-head`、`sidebar`、`stats`、`panel`、`card-grid`、`control-grid`、`config-form`、`toolbar`、`actions`、`pager`、`message-workspace`。大于 768 px 使用桌面布局，较窄屏幕自动纵向排列。间距调节覆盖只在桌面宽度生效，保留手机默认布局。
 
-修改 `src/tokens.css`，或在自己的样式中覆盖变量：
+默认配色为黑白灰，支持浅色和深色外观。首页「配色」可选柔紫，选择保存在本机。新页面无需额外属性即可使用黑白灰；可在 `<html>` 上添加 `data-ui-theme="plum"` 启用原有柔紫配色，添加 `data-theme="dark"` 启用深色外观，两者可组合。
+
+需要自定义配色时，修改 `src/tokens.css`，或在自己的样式中覆盖变量：
 
 ```css
 :root {
@@ -88,6 +90,48 @@ spacing.set({section: 24, card: 20, grid: 16, controls: 8, form: 16});
 引入 CSS 后使用相应组件类；在组件挂载后调用 `mountSpacingControl({root, storageKey})`，卸载时调用返回对象的 `destroy()`。不要求 Vue 或 React，不会注册全局路由，也不接管业务数据。
 
 这个工具不是通用 HTML 页面生成器：现有页面要使用这些变量或组件类才能应用对应规则。对任意陌生网站不会自动判断所有布局。
+
+## 不再逐页补间距
+
+用 `.ui-stack` 管相邻区块之间的距离，用 `.panel` 管卡片内部留白，用 `.config-form` 管字段行距。**同一处距离只由一层负责**，不要再给子标题或表单加同方向的 margin/padding。
+
+```html
+<section class="panel ui-stack" style="--stack-gap:8px">
+  <h2>拟人状态与背景</h2>
+  <p class="status" role="status" aria-live="polite"></p>
+  <form class="config-form" style="--form-gap:8px">
+    <label>状态说明<input></label>
+  </form>
+</section>
+```
+
+以上结构放在 `.ui-app` 内并加载 `src/styles.css` 即可使用：
+- 空 `.status` 脱离布局，不留下高度或额外的 grid/flex gap；节点保留，写入文字后恢复正常布局。清空时用 `textContent = ''`，不要填空格占位。不要给它添加 `hidden` 或 `aria-hidden`。屏幕阅读器的播报仍需在目标组合上验证。
+- 确实需要固定反馈位置时加 `data-reserve-space`，这是明确的预留，而非所有页面默认留空行。
+- 表单本身不增加横向缩进；表单同时是 `.panel` 时保留卡片内边距。标题作为表单子项时，不再叠加默认标题 margin。
+- `.ui-stack` 下普通 `.section` 不再加上下 padding；卡片的内部留白仍保留。间距控制器支持这条规则，旧页面不使用 `.ui-stack` 时保持原行为。
+
+可操作示例：[间距与字体检查](examples/layout-check.html)。它包含长错误提示、清空恢复以及 14/16/18 px 的同文对照。
+
+### 字体：先查实际字形，再改样式
+
+Kit 使用系统字体，不附带商业字体。`.ui-app` 禁止合成缺失的粗体；需要全界面常规字重时加 `data-font-weight="regular"`，不会强行更换字体。需要粗体的项目应提供真实对应字重。
+
+接入自有字体时，检查授权、字体文件加载、`@font-face` 字重和字符覆盖。只看到 `font-family` 或 `document.fonts.ready` 不能证明每个字符都用了指定字体。
+
+`npm run test:browser` 除原有交互外，还检查 320/390/430/1280 px 的标题与字段对齐、空提示不留 gap、错误出现和清除、间距工具覆盖，并输出实际渲染字体。390 px 使用 2 倍像素密度；可设置 `SCREENSHOT_DIR` 保存截图。
+
+在自己的 Chromium / Playwright 检查里复用：
+
+```js
+import {inspectRenderedText} from './scripts/render-audit.mjs';
+const result = await inspectRenderedText(page, ['#title', '#description']);
+console.log(result); // 声明字体、字号、字重，以及实际使用的字体和字形数量
+```
+
+选择器应唯一匹配含文字的元素。实际字体列表仍不能单独证明每个字形都存在；缺字方框也可能计入字形数量，必须查看截图。该工具只诊断，不修改页面，不把系统字体混用自动判为错误：系统字体栈中中文与西文字体不同可能是预期行为；自带完整字体的项目应断言实际字体符合自己的要求。工具依赖 Chromium 的调试接口，不作为页面运行时依赖。
+
+验收顺序：先检查 CSS 的空间归属和字体声明，再运行浏览器测量、查看截图，最后在目标设备核对显示缩放与细笔画。若字形来源正确但小字号仍显得断细或不均，先对照字号；若希望降低宋体横竖笔画本身的对比，再选择合适的字体。不要用阴影、描边或非标准抗锯齿属性作为统一修复。
 
 ## 独立间距脚本
 
@@ -133,3 +177,15 @@ npm run test:browser
 这是页面模板和外观工具，不包含 QQ、模型、记忆数据库、账号权限或外卖接口。接入真实功能时需自行实现后端鉴权、接口和保存确认。未附带原项目商业字体、私有资源或真实用户数据。
 
 MIT 许可，见 [LICENSE](LICENSE)。
+
+## 已确认的中性表单与早期设计参考
+
+- `examples/approved-layout.html`：按用户修改后的 Figma 桌面/手机稿实现，不改变既有模板。
+- `examples/material-layout.html`：2026-11-11 用户确认的中性表单定稿，后续复用以此为准；字号、留白、圆角和对齐规则见 [定稿说明](docs/neutral-layout.md)。此版从 Material 3 交互模式演进，参考 [Material 3 色彩角色](https://m3.material.io/m3/pages/color-roles?s=m3) 和 [官方输入框说明](https://github.com/material-components/material-components-android/blob/master/docs/components/TextField.md)。采用原生 HTML/CSS，没有安装官方组件库。
+- 两页局部使用 OFL 字体子集，许可及覆盖范围见 `src/assets/README.md`。正文可编辑，提示可显示/清除，不向后端发送数据。
+
+### 中性主题与可调预览
+
+黑白灰已是 Kit 默认配色，间距编辑器同步使用当前配色。若需定稿表单的浅色外观、4 px 圆角及留白预设，在 `styles.css` 后加载 `src/neutral.css`，并给 `body` 添加 `data-ui-theme="neutral"`。
+
+`examples/material-layout.html` 已接入此主题和 Kit 间距编辑器。右下角「间距」可调整桌面留白，保存仅作用于此预览的浏览器存储，取消和恢复默认沿用 Kit 的行为；手机保持响应式默认间距。字体预览通过字号选择框切换，不再重复三段样例。

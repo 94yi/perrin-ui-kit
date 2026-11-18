@@ -1,0 +1,17 @@
+@font-face{font-family:"Kit Preview Sans";src:url("../src/assets/preview-sans.woff2") format("woff2");font-style:normal;font-weight:400;font-display:swap}
+/* Archived Figma: desktop content 1174px / top 48px; mobile 374px / top 29px. */
+.approved-page{--font-ui:"Kit Preview Sans","Noto Sans SC",sans-serif;max-width:1174px;width:100%;margin:auto;padding:48px 16px 16px;font-family:var(--font-ui)}
+.approved-page h1{font-size:26px;line-height:1.4}
+.approved-page .panel{padding:18px}
+.approved-page h2{font-size:20px;line-height:1.5;margin:0}
+.approved-page :is(label,input,textarea){font-size:14px;line-height:1.65}
+.approved-page input{height:44px}
+.approved-page textarea{height:66px;min-height:66px}
+.approved-page :is(input,textarea){padding:9px 12px}
+.approved-page .actions button{width:96px;height:46px;min-height:46px;padding:8px 14px;font-size:16px;white-space:nowrap}
+.approved-page .type-samples{list-style:none;margin:12px 0 0;padding:0}
+.approved-page .type-samples li{overflow-wrap:anywhere}
+.approved-page .type-samples li:nth-child(1){font-size:14px}
+.approved-page .type-samples li:nth-child(2){font-size:16px}
+.approved-page .type-samples li:nth-child(3){font-size:18px}
+@media(max-width:768px){.approved-page{width:calc(100% - 16px);max-width:100%;padding-top:29px}.approved-page .panel{padding:16px}.approved-page h1{font-size:23px}}

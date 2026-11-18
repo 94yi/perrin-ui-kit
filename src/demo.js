@@ -19,3 +19,9 @@ function restore(){form.elements.projectName.value=saved.projectName;form.elemen
 restore();form.oninput=()=>{status.textContent='未保存';};
 form.onsubmit=event=>{event.preventDefault();const next={projectName:form.elements.projectName.value.trim(),description:form.elements.description.value,showHint:form.elements.showHint.checked};try{localStorage.setItem('perrin-ui-demo-settings',JSON.stringify(next));saved=next;restore();status.textContent='已保存在本机';}catch{status.textContent='保存失败，请检查浏览器存储权限';}};
 document.querySelector('#cancel-settings').onclick=()=>{restore();status.textContent='已取消未保存的修改';};
+
+const palette=document.querySelector('#palette');
+function setPalette(value){const selected=value==='plum'?'plum':'neutral';document.documentElement.dataset.uiTheme=selected;palette.value=selected;}
+setPalette('neutral');
+try{setPalette(localStorage.getItem('perrin-ui-palette'));}catch{}
+palette.onchange=()=>{setPalette(palette.value);try{localStorage.setItem('perrin-ui-palette',palette.value);}catch{}};

@@ -37,13 +37,13 @@ function mountSpacingControl(options = {}) {
   // Shadow DOM keeps the control panel independent of site styles.
   const shadow = host.attachShadow({mode: 'open'});
   shadow.innerHTML = `<style>
-  :host{position:fixed;right:20px;bottom:20px;z-index:2147483000;font:14px/1.6 system-ui,sans-serif;color:#302b32}
-  *{box-sizing:border-box}button,input{font:inherit}button{min-height:40px;padding:8px 14px;border:1px solid #b9aeb7;border-radius:7px;background:#fff;color:#302b32;cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid #9c7695;outline-offset:2px}
-  #toggle{float:right;background:#735d6f;color:white;border-color:#735d6f}
-  section{width:min(320px,calc(100vw - 40px));max-height:calc(100dvh - 100px);overflow:auto;margin-bottom:10px;padding:18px;background:#fffdfa;border:1px solid #cfc4cc;border-radius:12px;box-shadow:0 8px 32px #0003}
+  :host{position:fixed;right:20px;bottom:20px;z-index:2147483000;font:14px/1.6 var(--spacing-font,system-ui,sans-serif);color:var(--spacing-text,#252525)}
+  *{box-sizing:border-box}button,input{font:inherit}button{min-height:40px;padding:8px 14px;border:1px solid var(--spacing-border,#b5b5b5);border-radius:var(--spacing-radius,7px);background:var(--spacing-surface,#fff);color:var(--spacing-text,#252525);cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid var(--spacing-primary,#666);outline-offset:2px}
+  #toggle{float:right;background:var(--spacing-primary,#303030);color:var(--spacing-foreground,#fff);border-color:var(--spacing-primary,#303030)}
+  section{width:min(320px,calc(100vw - 40px));max-height:calc(100dvh - 100px);overflow:auto;margin-bottom:10px;padding:18px;background:var(--spacing-surface,#fff);border:1px solid var(--spacing-border,#ddd);border-radius:var(--spacing-radius,12px);box-shadow:0 8px 32px #0003}
   [hidden]{display:none!important}header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}h2{font-size:17px;margin:0}#close{padding:4px 10px;min-height:36px}
-  label{display:grid;grid-template-columns:1fr auto;gap:8px;margin:0 0 16px}input[type=range]{grid-column:1/-1;width:100%;accent-color:#735d6f;min-height:24px}output{font-variant-numeric:tabular-nums;color:#655261}
-  footer{display:flex;flex-wrap:wrap;gap:8px;padding-top:12px;border-top:1px solid #e3dce1}p{margin:10px 0 0;font-size:13px;color:#635a62}#save{background:#735d6f;color:#fff}#status{min-height:21px}
+  label{display:grid;grid-template-columns:1fr auto;gap:8px;margin:0 0 16px}input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--spacing-primary,#303030);min-height:24px}output{font-variant-numeric:tabular-nums;color:var(--spacing-muted,#666)}
+  footer{display:flex;flex-wrap:wrap;gap:8px;padding-top:12px;border-top:1px solid var(--spacing-border,#ddd)}p{margin:10px 0 0;font-size:13px;color:var(--spacing-muted,#666)}#save{background:var(--spacing-primary,#303030);color:var(--spacing-foreground,#fff)}#status{min-height:21px}
   </style><section hidden role="region" aria-label="电脑版间距设置"><header><h2>电脑版间距</h2><button id="close" aria-label="关闭间距设置">×</button></header><div id="fields"></div><footer><button id="save">保存</button><button id="cancel">取消修改</button><button id="reset">恢复默认</button></footer><p>修改即时预览，保存后刷新仍生效。仅调整电脑版间距。</p><p id="status" role="status"></p></section><button id="toggle" aria-expanded="false">间距</button>`;
   document.body.append(host);
   const panel = shadow.querySelector('section');
@@ -82,6 +82,7 @@ function mountSpacingControl(options = {}) {
     style.textContent = `@media(min-width:769px){
       ${scope}{--space-1:${v.unit}px!important;--space-2:${v.unit*2}px!important;--space-3:${v.unit*3}px!important;--space-4:${v.unit*4}px!important;--space-5:${v.unit*6}px!important;--space-6:${v.unit*8}px!important;--section-gap:${v.section}px!important;--card-padding:${v.card}px!important;--panel-padding:${v.card}px!important}
       ${scope} .section{padding-block:${v.section}px!important}
+      ${scope}.ui-stack>.section:not(.panel),${scope} .ui-stack>.section:not(.panel){padding-block:0!important}
       ${scope} :is(.panel,.config-page){padding:${v.card}px!important}
       ${scope} :is(.stats,.live-services,.control-grid,.control-stack,.receipts-layout,.message-workspace,.detail-grid,.operator-lists,.asset-grid,.memory-list,.card-grid){gap:${v.grid}px!important}
       ${scope} :is(.actions,.config-actions,.asset-type-tabs,.main-config-modules,.pager,.asset-pager,.calendar-controls){gap:${v.controls}px!important}

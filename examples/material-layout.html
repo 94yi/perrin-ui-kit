@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>间距与字体检查</title><link rel="stylesheet" href="../src/styles.css"><link rel="stylesheet" href="../src/neutral.css"><link rel="stylesheet" href="./approved-layout.css"><link rel="stylesheet" href="./material-layout.css"></head><body class="material-body" data-ui-theme="neutral"><main class="ui-app ui-stack approved-page material-page" data-font-weight="regular" id="layout-example">
+<header><h1>间距与字体检查</h1><a href="./approved-layout.html">查看原版 <span aria-hidden="true">↗</span></a></header>
+<section class="section panel ui-stack" id="example-panel">
+<h2 id="form-title">拟人状态与背景</h2>
+<p class="status" id="feedback" role="status" aria-live="polite"></p>
+<form class="config-form" id="layout-form">
+<label class="material-field" id="first-field"><span>启用拟人状态线索</span><input value="按已保存的作息推算" aria-label="状态说明"></label>
+<label class="material-field"><span>补充说明</span><textarea rows="2">长内容自然换行，不通过缩小字号或隐藏提示压缩页面。</textarea></label>
+<div class="actions"><button type="button" id="show-feedback">显示错误</button><button type="button" id="clear-feedback">清除提示</button></div>
+</form></section>
+<section class="font-preview"><div class="font-preview-header"><h2>字体</h2><label class="size-control"><span>字号</span><select id="preview-size"><option value="14">14 px</option><option value="16" selected>16 px</option><option value="18">18 px</option></select></label></div><p id="type-preview" data-font-probe>拟人状态与背景 ABC abc 0123456789，。！？</p></section>
+</main><script type="module" src="./approved-layout.js"></script><script type="module" src="./material-layout.js"></script></body></html>

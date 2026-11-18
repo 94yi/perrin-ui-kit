@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import {fileURLToPath} from 'node:url';
+import {checkLayout} from './layout-browser.mjs';
 export async function checkBrowser(browser,origin='http://127.0.0.1:5174'){
  const report=[];
  for(const width of [1440,820,390]){
@@ -7,7 +8,17 @@ export async function checkBrowser(browser,origin='http://127.0.0.1:5174'){
   let blocked=0;const errors=[];
   await context.route('**/*',route=>{const req=route.request();if(new URL(req.url()).origin!==origin||req.method()!=='GET'){blocked++;return route.abort();}return route.continue();});
   const page=await context.newPage();page.on('pageerror',error=>errors.push(error.message));
-  await page.goto(origin);await page.getByRole('button',{name:'记忆',exact:true}).click();await page.getByRole('heading',{name:'记忆卡片',exact:true}).waitFor();
+  await page.goto(origin);
+  const primary=()=>page.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue('--primary').trim());
+  assert.equal(await page.locator('#palette').inputValue(),'neutral');assert.equal(await primary(),'#303030');
+  await page.locator('#palette').selectOption('plum');assert.equal(await primary(),'#765e72');
+  await page.reload();assert.equal(await page.locator('#palette').inputValue(),'plum');
+  await page.getByRole('button',{name:'深色外观',exact:true}).click();assert.equal(await primary(),'#d6b4cd');
+  await page.locator('#palette').selectOption('neutral');assert.equal(await primary(),'#dedede');
+  await page.getByRole('button',{name:'浅色外观',exact:true}).click();assert.equal(await primary(),'#303030');
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+  if(process.env.SCREENSHOT_DIR)await page.screenshot({path:process.env.SCREENSHOT_DIR+'/neutral-home-'+width+'.png'});
+  await page.getByRole('button',{name:'记忆',exact:true}).click();await page.getByRole('heading',{name:'记忆卡片',exact:true}).waitFor();
   await page.locator('#search').fill('不存在的关键词');await page.locator('#empty').waitFor({state:'visible'});
   await page.locator('#search').fill('');await page.locator('#filter').selectOption('approved');assert.equal(await page.locator('#memory-list .panel:visible').count(),2);
   await page.getByRole('button',{name:'深色外观',exact:true}).click();assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
@@ -48,6 +59,7 @@ export async function checkBrowser(browser,origin='http://127.0.0.1:5174'){
  });
  assert.deepEqual(isolation,['23px','35px']);await standalone.close();
  report.push({standalone_script:true,duplicate_install:true,root_isolation:true});
+ report.push({layout:await checkLayout(browser,origin)});
  return report;
 }
 if(process.argv[1]===fileURLToPath(import.meta.url)){
