@@ -1,0 +1,17 @@
+/* Optional typography and sizing tokens; keep the legacy defaults when absent. */
+.ui-app{font-family:var(--font-ui);font-size:var(--body-size,16px);line-height:var(--body-leading,1.65);color:var(--text-1);overflow-wrap:anywhere}
+.ui-app :is(h1,h2,h3){font-weight:var(--heading-weight,bold);text-wrap:balance}
+.ui-app h1{font-size:var(--title-size,26px)}
+.ui-app h2{font-size:var(--heading-size,20px)}
+.ui-app h3{font-size:var(--subheading-size,calc(var(--body-size,16px) + 1px))}
+.ui-app :is(small,.muted,.notice,.stat span,.status,.tag,time,label){font-size:var(--caption-size,14px)}
+.ui-app :is(input:not([type=checkbox],[type=radio],[type=range]),select,textarea,button,.button){min-height:var(--control-height,44px);font-size:var(--body-size,inherit);max-width:100%;min-width:0}
+.ui-app :is(.card-grid,.control-grid,.stats,.message-workspace){gap:var(--grid-gap,var(--space-4))}
+.ui-app :is(.actions,.pager){gap:var(--control-gap,var(--space-2))}
+.ui-app .actions{row-gap:var(--control-gap,var(--space-2))}
+.ui-app .section-head{flex-wrap:wrap}
+.ui-app .switch-row{min-height:var(--control-height,44px)}
+@media(max-width:768px){
+ .ui-app h1{font-size:var(--title-size,23px)}
+ .ui-app .panel{padding:var(--mobile-card-padding,16px)}
+}

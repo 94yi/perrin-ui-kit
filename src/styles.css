@@ -1,5 +1,6 @@
 @import './tokens.css';
 @import './layout.css';
+@import './theme.css';
 
 /* A collection page can start directly with search, without a separate page header. */
 .toolbar.search-toolbar{grid-template-columns:minmax(0,1fr) auto;align-items:center}

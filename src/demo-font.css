@@ -1,0 +1,8 @@
+/* Only the standalone demo loads this last-resort font on systems without CJK. */
+@font-face {
+  font-family: "Kit Demo CJK";
+  src: url("./assets/demo-cjk-fallback.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 400;
+}
+:root { --font-ui: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Kit Demo CJK", system-ui, sans-serif; --spacing-font: var(--font-ui); }

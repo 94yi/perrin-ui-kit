@@ -10,7 +10,8 @@
   "exports": {
     ".": "./src/spacing-control.js",
     "./styles": "./src/styles.css",
-    "./tokens": "./src/tokens.css"
+    "./tokens": "./src/tokens.css",
+    "./theme": "./src/theme.js"
   },
   "scripts": {
     "dev": "node scripts/serve.mjs",

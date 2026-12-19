@@ -1,3 +1,4 @@
+import {checkStudio} from "./studio-browser.mjs";
 import assert from 'node:assert/strict';
 import {fileURLToPath} from 'node:url';
 import {checkLayout} from './layout-browser.mjs';
@@ -60,6 +61,7 @@ export async function checkBrowser(browser,origin='http://127.0.0.1:5174'){
  assert.deepEqual(isolation,['23px','35px']);await standalone.close();
  report.push({standalone_script:true,duplicate_install:true,root_isolation:true});
  report.push({layout:await checkLayout(browser,origin)});
+ report.push({studio:await checkStudio(browser,origin)});
  return report;
 }
 if(process.argv[1]===fileURLToPath(import.meta.url)){

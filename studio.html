@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>主题编辑器 · Perrin UI Kit</title>
+<link rel="stylesheet" href="./src/styles.css">
+<link rel="stylesheet" href="./src/studio.css">
+<link rel="icon" type="image/webp" href="./src/assets/icon-colorblock-wink.webp"><script type="module" src="./src/demo-icon.js"></script></head>
+<body>
+<header class="top">
+ <a class="logo" href="./index.html"><img data-brand src="./src/assets/icon-colorblock-wink.webp" alt="" width="48" height="48">Perrin UI Kit</a>
+ <h1>主题编辑器</h1>
+ <div class="exports">
+ <button id="copy">复制 CSS</button>
+ <button id="download" class="primary"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 15v6h16v-6"/></svg>导出 CSS</button>
+ </div>
+</header>
+<main class="workbench">
+ <section class="editor" aria-label="主题设置">
+  <nav id="modes" aria-label="编辑属性"><button aria-pressed="true" data-mode="colors">配色</button><button aria-pressed="false" data-mode="type">字体</button><button aria-pressed="false" data-mode="space">间距</button><button data-mode="icons-page" aria-pressed="false">图标</button></nav>
+  <a id="quick" href="#full"><span>在山与湖之间</span><span>预览 ↓</span></a>
+  <section id="icons-page" hidden>
+   <h2>站点图标</h2><div id="icons"></div>
+   <p class="hint">选中即切换标签页和左上角图标。仅用于本机示例，不随主题导出。</p>
+  </section>
+  <section id="colors">
+   <h2>主题预设</h2><div id="presets"></div>
+   <h2>自定义颜色</h2><div id="swatches"></div>
+   <p id="contrast" role="status"></p>
+  </section>
+  <section id="type" hidden>
+   <h2>字体系列</h2>
+   <select id="font" aria-label="字体系列"><option value="system">系统默认</option><option value="serif">宋体 · Serif</option><option value="kai">楷体 · Kai</option><option value="local">自定义字体</option></select>
+   <div id="custom" hidden>
+    <label>本机字体名称<input id="family" placeholder="例如 LXGW WenKai" maxlength="90"></label>
+    <label class="upload">选取字体文件<input id="file" type="file" accept=".woff,.woff2,.otf,.ttf"></label>
+    <p id="font-note">文件仅在当前页面预览，不上传</p>
+   </div>
+   <h2>字号与行高</h2><div id="type-fields"></div>
+  </section>
+  <section id="space" hidden><h2>间距与尺寸</h2><div id="space-fields"></div></section>
+  <div class="bottom"><button id="reset">恢复默认</button><button class="primary" id="save">保存到本机</button></div>
+ </section>
+ <section class="canvas" id="full">
+  <div class="bar"><h2>实时预览</h2><nav id="samples" aria-label="预览类型"><button data-sample="cards" aria-pressed="true">组件</button><button data-sample="read" aria-pressed="false">长文</button><button data-sample="form" aria-pressed="false">表单</button></nav></div>
+  <div class="ui-app" id="preview">
+   <div id="cards">
+    <article class="panel feature">
+     <svg class="landscape" viewBox="0 0 560 260" fill="none" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+      <defs>
+       <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#99c3ef"/><stop offset="1" stop-color="#f0f6ff"/></linearGradient>
+       <linearGradient id="lake" x2="0" y2="1"><stop stop-color="#accfed"/><stop offset="1" stop-color="#528ac1"/></linearGradient>
+      </defs>
+      <rect width="560" height="190" fill="url(#sky)"/><circle cx="404" cy="67" r="33" fill="#fffaf5"/>
+      <path d="M0 134 99 92l37 11 66-48 14 6 10-3 103 73L445 84l42 20 73-67V200H0" fill="#82a9d5"/>
+      <path d="m142 99 60-44 14 6 10-3 54 39-40-17 9 15-42-27-27 21 4-12Z" fill="#f2f7ff"/>
+      <path d="m0 58 79 42 60 12 83 36 95-25 62 12 181-51v105H0" fill="#638ebf"/>
+      <path d="m0 90 76 20 50 25 99 25 130-10 140-35 65-33v112H0" fill="#396598"/>
+      <path fill="url(#lake)" d="M0 161h560v99H0z"/>
+      <path d="m0 126 58 12 34 18 122 9L0 180zM560 111l-53 26-88 19-82 7 223 8z" fill="#244e7e"/>
+      <path d="M64 192h130m80 31h176m-49-42h74m-265 12h82m-110 49h114m116-39h98m-478 6h63" stroke="white" opacity=".48"/>
+      <path d="M0 177 69 162l63 20 60 7L0 210Z" fill="#224471"/>
+      <g id="pines" fill="#18395f"><path id="pine" d="M24 187h37l-11-18h8l-11-17h7l-12-24-12 24h6l-10 17h8z"/><use href="#pine" transform="translate(20 23) scale(.8)"/><use href="#pine" transform="translate(53 21) scale(.87)"/><use href="#pine" transform="translate(-42 -54) scale(1.3)"/><use href="#pine" transform="translate(36 -20) scale(1.1)"/></g>
+      <path d="m0 158 64 14 31 20 73 25 38 4 52 39H0zM560 172l-53 25-57 10-67 34-71 19h248" fill="#17365a"/>
+      <use href="#pines" transform="translate(556 30) scale(-.9 .9)"/>
+      <path fill="white" d="M336 147v51h-31zM340 164v34h17z"/><path d="M300 201h63l-9 6h-45z" fill="#18395f"/>
+      <path d="M312 212h39m-29 6h18" stroke="#e6eeff" stroke-width="2"/>
+      <path d="M287 43q6-2 10 4 4-7 10-7m-42-8q5 0 8 4 3-5 8-5m35 25q4 0 7 4 4-6 8-6" stroke="#34537c" stroke-width="2"/>
+     </svg>
+     <div class="story">
+      <small>旅行手记　/　湖区</small>
+      <h1>在山与湖之间</h1>
+      <p>沿着湖岸往北走，穿过一片松林，就能看见对岸的雪峰。傍晚，最后一班船会从这里经过。</p>
+      <div class="actions"><button class="primary" id="read-more">阅读全文</button><button id="bookmark" aria-pressed="false">收藏</button></div>
+     </div>
+    </article>
+    <div class="ui-stack">
+     <section class="panel tasks"><h2>出行清单</h2>
+      <label><input type="checkbox" checked>预订湖边民宿</label>
+      <label><input type="checkbox">确认轮渡时间</label>
+      <label><input type="checkbox">整理摄影器材</label>
+     </section>
+     <section class="panel"><h2>行程提醒</h2><label class="switch-row">出发前一天<input type="checkbox" role="switch" checked></label>
+     <button id="edit" class="wide">编辑行程</button></section>
+    </div>
+   </div>
+   <article id="read" class="panel" hidden><small>旅行手记　/　湖区</small><h1>在山与湖之间</h1>
+    <p>下午四点，我们在码头下了车。沿着湖岸往北走，穿过一片松林，就能看见对岸的雪峰。傍晚，最后一班船会从这里经过。</p>
+    <h2>等一班船</h2><p>码头边有一家小店，门上挂着手写的时刻表。老板说，站在长椅旁边，能看见船从两座山之间慢慢驶出来。</p>
+    <p>我们在那里坐了半个钟头。风停下来的时候，湖面上有了两座一模一样的山。</p>
+    <button data-back>返回清单</button>
+   </article>
+   <form id="form" class="panel config-form" hidden><h2>编辑行程</h2><label>行程名称<input required name="title" value="湖畔周末"></label><label>出行方式<select><option>轮渡</option><option>徒步</option></select></label><label>备注<textarea rows="3">日落前到达码头</textarea></label><div class="actions"><button class="primary">保存行程</button><button type="button" data-back>返回</button></div></form>
+  </div>
+  <p class="hint">在预览里可以直接操作组件。导出的 CSS 不含示例内容。</p><a href="#modes" class="back-editor">↑ 返回编辑</a>
+ </section>
+</main>
+<p id="feedback" role="status"></p>
+<script type="module" src="./src/studio.js"></script>
+</body></html>
