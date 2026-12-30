@@ -19,4 +19,5 @@ const server=http.createServer(async(req,res)=>{
   const body=await readFile(file);res.writeHead(200,{'Content-Type':type,'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Content-Length':body.length});res.end(req.method==='HEAD'?undefined:body);
  }catch(error){res.writeHead(error instanceof URIError?400:404);res.end('Not found');}
 });
+export {server};
 server.listen(port,host,()=>console.log(`Perrin UI Kit: http://${host}:${server.address().port}/`));

@@ -1,3 +1,4 @@
+import "./guide.mjs";
 import {offline} from './offline.mjs';
 import {cp,mkdir,rm,copyFile} from 'node:fs/promises';
 import {generateUserscript} from './userscript.mjs';
