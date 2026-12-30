@@ -1,3 +1,4 @@
+import {guide} from './agent-guide.js';
 import {colors,contrast,defaults,normalize,palette,palettes,spacing,themeCSS,tokens,type,validFamily} from './theme.js';
 
 const $=id=>document.getElementById(id);
@@ -168,3 +169,44 @@ $('download').onclick=()=>{
   a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);done('已导出 perrin-theme.css');
 };
 sync();
+
+function agentPrompt(){
+  return guide+'\n## F　当前主题数据\n\n```css\n'+css()+'\n```\n';
+}
+const agentButton=document.createElement('button');
+agentButton.type='button';
+agentButton.textContent='复制 Agent 提示词';
+agentButton.title='含执行步骤、14 项验收与当前主题 CSS';
+const exportsBar=$('copy').parentElement;
+exportsBar.style.flexWrap='wrap';
+agentButton.style.minHeight='44px';
+exportsBar.prepend(agentButton);
+agentButton.onclick=async()=>{
+  if(!ready())return;
+  const prompt=agentPrompt();
+  try{
+    await navigator.clipboard.writeText(prompt);
+    notice('已复制执行指令、14 项验收与当前主题');
+  }catch{
+    const dialog=document.createElement('dialog');
+    dialog.setAttribute('aria-label','复制 Agent 提示词');
+    dialog.style.cssText='width:min(90vw,560px);padding:20px;border:1px solid var(--border);border-radius:12px;margin:auto';
+    const label=document.createElement('label');
+    label.textContent='无法自动复制，请手动复制下方提示词';
+    const area=document.createElement('textarea');
+    area.readOnly=true;
+    area.value=prompt;
+    area.style.cssText='display:block;width:100%;height:40vh;margin:14px 0;font:inherit';
+    const close=document.createElement('button');
+    close.textContent='关闭';
+    close.onclick=()=>dialog.close();
+    dialog.onclose=()=>dialog.remove();
+    label.style.display='block';
+    label.append(area);
+    dialog.append(label,close);
+    document.body.append(dialog);
+    dialog.showModal();
+    area.focus();
+    area.select();
+  }
+};
