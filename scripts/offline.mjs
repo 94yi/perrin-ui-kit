@@ -17,7 +17,10 @@ export async function offline(output) {
  css=[...base,css,await read('src/studio.css')].join('\n');
  for(const name of ['studio-kai.woff2','studio-sans.woff2'])css=css.replace('./assets/'+name,await asset(name));
  const theme='data:text/javascript;base64,'+Buffer.from(await read('src/theme.js')).toString('base64');
- const app=(await read('src/studio.js')).replace('./theme.js',theme);
+ const guideSource=(await read('src/agent-guide.js')).replace('export const','const');
+ const app=(await read('src/studio.js')).replace('./theme.js',theme)
+   .replace("import {guide} from './agent-guide.js';",()=>guideSource);
+
  const iconScript=(await read('src/demo-icon.js'))
    .replace("import {icons} from './icons.js';",'const icons='+JSON.stringify(catalog)+';')
    .replace(/^const src=id=>.*$/m,'const src=id=>('+JSON.stringify(icons)+')[id];');

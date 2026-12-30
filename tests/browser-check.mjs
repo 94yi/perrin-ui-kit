@@ -65,6 +65,6 @@ export async function checkBrowser(browser,origin='http://127.0.0.1:5174'){
  return report;
 }
 if(process.argv[1]===fileURLToPath(import.meta.url)){
- const {chromium}=await import('playwright');const browser=await chromium.launch();
+ const {launch}=await import("../scripts/chrome.mjs");const browser=await launch();
  try{console.log(JSON.stringify(await checkBrowser(browser,process.env.TEST_ORIGIN||'http://127.0.0.1:5174')));}finally{await browser.close();}
 }

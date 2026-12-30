@@ -116,3 +116,9 @@ input[type=color]::-webkit-color-swatch{border:1px solid #162e501f;border-radius
 #preview .panel h1{line-height:1.35}
 #preview .panel input{max-width:100%}
 #preview .panel{min-width:0}
+.top,.exports{flex-wrap:wrap}
+@media(max-width:740px){
+ .top .exports{width:100%;margin:0}
+ .top .exports button{flex:1 1 auto;min-height:44px}
+}
+.top .logo,#preview .switch-row{min-height:44px}
